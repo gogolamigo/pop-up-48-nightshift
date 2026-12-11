@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173f36">
+  <meta name="description" content="開店前48小時：飲料快閃店營運實驗。安排分工、付費招工與結束排班，觀察等待、成本和營運結果。">
+  <title>開店前 48 小時 · 快閃店營運實驗</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="demo-guide.css">
+</head>
+<body>
+<a class="skip-link" href="#workbench">前往營運操作</a>
+<header class="site-header project-header">
+  <a href="#" class="brand" aria-label="開店前48小時首頁"><span class="brand-mark">48<span>H</span></span><span class="brand-name">開店前 48 小時<small>POP-UP SHOP LAB</small></span></a>
+  <nav aria-label="主要導覽"><a href="index.html" class="active" aria-current="page">營運遊戲</a><a href="lab.html">策略實驗室</a><a href="analysis.html">營運分析</a></nav>
+  <span class="edition"><span></span>第一間店，第一場實驗</span>
+</header>
+<main>
+  <section class="intro" aria-labelledby="page-title">
+    <div><p class="eyebrow">A LITTLE SHOP. A BIG FIRST STEP.</p><h1 id="page-title">開店前的想像，<br>開店後的<span>每一個選擇。</span></h1><p class="intro-copy">從四位夥伴開始，安排分工，也學會衡量增減人力的成本。<br class="desktop-br">讓顧客帶著一杯好茶離開，讓每一次選擇都有跡可循。</p><div class="project-mini-links"><a href="#history-section">營運紀錄</a><a href="#about">專案說明</a><button id="demo-guide-open" type="button">查看三步引導 ↗</button></div></div>
+    <div class="round-note"><span class="note-top">你的營運實驗</span><strong>03<span>min</span></strong><span>一場完整的快閃營業</span><div class="note-line"></div><small>相同客群・不同選擇・公平比較</small></div>
+  </section>
+
+  <nav class="project-entry-grid" aria-label="探索作品"><a class="current" href="#workbench"><span>01</span><div><strong>營運遊戲</strong><small>親手分工，體驗一局</small></div></a><a href="lab.html"><span>02</span><div><strong>策略實驗室</strong><small>固定客群，比較策略</small></div></a><a href="analysis.html"><span>03</span><div><strong>營運分析</strong><small>看瓶頸，也看成本</small></div></a></nav>
+  <section id="first-guide" class="first-guide" aria-labelledby="guide-title" hidden><div><p id="guide-step" class="eyebrow"></p><h2 id="guide-title"></h2><p id="guide-copy"></p></div><div class="guide-actions"><button id="guide-next" class="button primary" type="button">下一步</button><button id="guide-skip" class="text-button" type="button">略過</button><button id="guide-later" class="text-button" type="button">之後再顯示</button></div></section>
+
+  <section class="scenario-section" aria-labelledby="scenario-title">
+    <div class="section-heading"><h2 id="scenario-title"><span class="step-number">01</span>今天，想開一間什麼樣的店？</h2><button id="scenario-tools-open" class="text-button">匯入情境 / 檢視參數 <span aria-hidden="true">↗</span></button></div>
+    <div id="scenario-cards" class="scenario-grid" role="group" aria-label="選擇營運情境"></div>
+  </section>
+
+  <section class="mode-section" aria-labelledby="mode-title">
+    <div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2 id="mode-title">先學會分工，再試著經營。</h2><p id="mode-description">基礎模式：固定四位夥伴，專心比較三站分工。</p></div>
+    <div class="mode-options" role="group" aria-label="營運模式"><button type="button" id="mode-basic" data-mode="basic" class="selected" aria-pressed="true"><strong>基礎模式</strong><span>四人配工</span></button><button type="button" id="mode-advanced" data-mode="advanced" aria-pressed="false"><strong>進階模式</strong><span>招工與解僱</span></button></div>
+  </section>
+
+  <section id="workbench" class="workbench" aria-label="營運現場與人力操作">
+    <div class="stage-column">
+      <div class="scene-card">
+        <div class="scene-heading"><div><span class="live-badge" id="phase-badge"><i></i>準備開店</span><h2 id="scene-title">巷口的第一杯</h2></div><div class="scene-date">POP-UP / DAY 01<br><span id="seed-label">SEED 4801</span></div></div>
+        <canvas id="shop-canvas" aria-label="快閃飲料店示意圖，呈現點單、調飲、取餐與排隊動態。數據與控制均可在畫面下方操作。"></canvas>
+        <div class="scene-footer"><span><i class="legend-dot order"></i>點單</span><span><i class="legend-dot make"></i>調飲</span><span><i class="legend-dot pickup"></i>取餐</span><span class="scene-caption">每一位顧客，都有自己的等待時間。</span></div>
+        <div id="demo-caption-wrap" class="demo-caption-wrap" hidden><span>4× 實際引擎演示</span><strong id="demo-caption" role="status" aria-live="polite"></strong><small id="demo-policy"></small></div>
+        <div id="event-banner" class="event-banner" hidden role="status"><span class="event-icon">!</span><div><strong id="event-title"></strong><p id="event-description"></p></div></div>
+      </div>
+      <div class="flow-strip" id="flow-strip" aria-label="各站等待與作業情況"></div>
+    </div>
+    <aside class="control-panel" aria-labelledby="control-title">
+      <div class="panel-heading"><span class="step-number">02</span><div><h2 id="control-title">讓每個人，都在對的位置。</h2><p id="staff-summary">四位夥伴，一起把小店顧好。</p></div></div>
+      <div class="staff-allocation-bar" id="allocation-bar" aria-hidden="true"></div>
+      <div class="staff-list" id="staff-list"></div>
+      <p class="staff-note">調動會保留已完成的工作量。沒有員工的工作站會暫停服務。</p>
+      <div class="run-controls">
+        <div class="time-row"><span id="time-label">距離收店</span><strong id="clock">03:00</strong></div>
+        <div class="time-track"><div id="time-progress"></div></div>
+        <button id="start-button" class="button primary"><span aria-hidden="true">▶</span>開始營業</button>
+        <div class="demo-controls"><button id="demo-button" class="button secondary" type="button">一鍵演示 · 約 45 秒</button><button id="demo-stop" class="button secondary" type="button" hidden>中止演示</button></div>
+        <div class="secondary-controls"><button id="pause-button" class="button secondary" disabled>暫停</button><button id="reset-button" class="button secondary">重新準備</button></div>
+        <div class="speed-control"><span>播放速度</span><div role="group" aria-label="播放速度"><button type="button" data-speed="1" aria-pressed="true" class="selected">1×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="4" aria-pressed="false">4×</button></div></div>
+      </div>
+      <section id="employment-panel" class="employment-panel" aria-labelledby="employment-title" hidden>
+        <div class="employment-heading"><h3 id="employment-title">人事調整</h3><span>ADVANCED</span></div>
+        <div class="employment-budget"><span>調整預算剩餘<strong id="employment-budget">NT$ 240</strong></span><span>累計人事支出<strong id="employment-cost">NT$ 0</strong></span></div>
+        <div class="hire-controls"><label for="hire-station">臨時人員支援</label><select id="hire-station"><option value="0">點單</option><option value="1" selected>調飲</option><option value="2">取餐</option></select><button type="button" id="hire-button" class="button secondary" disabled>招募一人 · NT$ 60</button></div>
+        <p id="hire-hint" class="employment-hint">開始營業後可招募；12 秒後到職。</p>
+        <details class="employment-rules"><summary>費用與到職規則</summary><p>招募一次 NT$ 60，12 個模擬秒後到職，費用不退且不能取消。在職與待到職合計最多 6 人。</p><p>到職後依在職時間計薪；本情境每人每秒 <span id="wage-rate">NT$ 0.67</span>。暫停時不計時，工資仍以未四捨五入數值累計。</p><p>在職滿 24 秒後可解僱，另付 NT$ 30；店長不能解僱。已發生的工資與費用保留，該站工作進度也保留。</p><p>NT$ 240 是招募與解僱費的總預算，工資另外計入損益。以上均為虛構遊戲規則。</p></details>
+        <ol id="employment-log" class="employment-log" aria-label="最近人事決策"></ol>
+      </section>
+      <div class="seed-control"><label for="seed-input">客群種子 <span>固定客群，才好比較</span></label><div><input id="seed-input" type="number" min="0" max="4294967295" step="1" value="4801" inputmode="numeric"><button id="seed-random" class="icon-button" aria-label="換一批客群" title="換一批客群">↻</button></div><p id="seed-error" class="field-error" hidden></p></div>
+      <div class="panel-footnote"><span aria-hidden="true">✦</span>所有數據均為教學用模擬設定</div>
+    </aside>
+    <div class="stats-column">
+      <div class="metrics-grid" aria-label="即時營運指標">
+        <article class="metric"><span class="metric-label">完成取餐<span>杯</span></span><strong id="metric-served">0</strong><small id="metric-arrived">尚未開始營業</small></article>
+        <article class="metric"><span class="metric-label">平均等待<span>秒</span></span><strong id="metric-wait">—</strong><small>已取餐顧客的排隊時間</small></article>
+        <article class="metric"><span class="metric-label">等待後離開<span>人</span></span><strong id="metric-lost">0</strong><small id="metric-unfinished">店內尚有 0 人</small></article>
+        <article class="metric accent"><span class="metric-label">模擬損益<span>NT$</span></span><strong id="metric-profit">—</strong><small>收入扣除材料、人事與固定費</small></article>
+      </div>
+      <div class="observation"><span class="observation-icon" aria-hidden="true">↗</span><div><strong>店長觀察</strong><p id="observation-text">先選擇情境，再安排四位夥伴的工作。營業中也能調動人力。</p></div></div>
+    </div>
+  </section>
+
+  <section class="history-section" id="history-section" aria-labelledby="history-title">
+    <div class="section-heading"><div><p class="eyebrow">EVERY SHIFT TELLS A STORY</p><h2 id="history-title">留下一次經驗，再試一種可能。</h2></div><button id="export-history" class="text-button" disabled>匯出營運紀錄 ↗</button></div>
+    <div id="history-empty" class="empty-history"><div class="empty-cup" aria-hidden="true">▱</div><h3>第一份營運紀錄，正等著你。</h3><p>完成一場營業後，這裡會留下配工、服務量與損益。<br>用相同情境與種子重玩，就能比較不同決策。</p></div>
+    <div id="history-table-wrap" class="table-wrap" hidden><table><caption class="sr-only">最近八次營運結果</caption><thead><tr><th>營運情境</th><th>客群種子</th><th>起始配工<br><small>點單 / 調飲 / 取餐</small></th><th>完成取餐</th><th>平均等待</th><th>離開人數</th><th>模擬損益</th></tr></thead><tbody id="history-body"></tbody></table></div>
+    <p class="storage-note">紀錄保存在這個瀏覽器，最多保留 8 場；不會上傳個人資料。匯出後可自行留存。</p>
+  </section>
+
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="about-intro"><p class="eyebrow">BEHIND THE COUNTER</p><h2 id="about-title">把排隊的日常，<br>做成可以探索的實驗。</h2><p>我想用一間小店，呈現人力分配如何影響服務流程。透過生成式 AI 協助撰寫情境、程式與測試，再把抽象的營運問題變成可以親手操作的畫面。</p><span class="author">設計與製作｜林泓基</span></div>
+    <div class="about-details">
+      <details open><summary>這個作品如何運作？</summary><div class="process"><span>情境與參數</span><b>→</b><span>人力配置</span><b>→</b><span>流程模擬</span><b>→</b><span>結果比較</span></div><p>顧客依固定種子產生，依序經過點單、調飲與取餐。各站的人力決定處理能力；排隊超過耐心上限的顧客可能離開。相同種子會產生相同的到客與服務需求，讓不同策略可以公平比較。</p></details>
+      <details><summary>生成式 AI 用在哪裡？</summary><p>ChatGPT 協助情境文字、參數草稿、程式與檢查案例的製作。完成的情境經格式與數值檢查後匯入遊戲。遊玩時由瀏覽器執行模擬規則，沒有即時呼叫文字或圖像模型，也不需要玩家提供 API 金鑰。</p><p>店面、人物與動態圖像由 Canvas 程式繪製；它們不是照片，也不代表使用了即時圖像生成模型。</p></details>
+      <details><summary>指標與模擬假設</summary><p>營業額在顧客完成取餐時認列；材料成本在飲品完成製作時認列。模擬損益＝營業額－材料成本－總人事費－固定成本。基礎模式計入四人完整回合費用；進階模式依實際在職時間計薪，另加招募費與解僱費。</p><p>平均等待只計算已取餐顧客在各站排隊的時間，不含接受服務的時間。收店時仍在店內的顧客另列為未完成，不併入等待後離開的人數。模擬體驗分數將完成顧客的等待分數加總，再除以全體到客數；流失與未完成顧客以零分計。這是教學用指標，不是滿意度調查。</p><p>這個版本簡化了備料、付款、飲品差異與人員熟練度；參數、工資與解僱費均為虛構遊戲設定，結果用於比較模擬情境。</p></details>
+      <details><summary>技術與資料來源</summary><p>使用 HTML、CSS、JavaScript、Canvas 與瀏覽器本機儲存。三個內建情境與全部參數均為本專案創作，不使用店家實際營運資料。情境檔只接受固定格式的 JSON 資料，不執行其中的文字。</p><p class="source-links"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener noreferrer">Canvas 技術文件 ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener noreferrer">本機儲存技術文件 ↗</a></p></details>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><a class="footer-brand" href="#">48H / POP-UP SHOP LAB</a><p>一間小店，一次選擇，一點進步。</p><span>© 2026 林泓基</span></footer>
+
+<dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title">
+  <button class="dialog-close" data-close="result-dialog" aria-label="關閉營運結果">×</button>
+  <p class="eyebrow">THAT’S A WRAP</p><h2 id="result-title">今天的小店，打烊了。</h2><p id="result-summary" class="result-summary"></p>
+  <div id="result-metrics" class="result-metrics"></div>
+  <div class="result-columns"><section><h3>這一場的收支</h3><dl id="finance-breakdown"></dl></section><section class="comparison-box"><h3 id="demo-comparison-title">如果維持開店時的團隊？</h3><p id="baseline-allocation"></p><div id="baseline-comparison"></div><p class="comparison-note">相同種子、情境與模式，維持起始四人配工，全程不調人、不招募、不解僱。</p></section></div>
+  <div class="result-insight"><strong>帶到下一場的觀察</strong><p id="result-insight"></p></div>
+  <div class="dialog-actions"><button class="button primary" id="replay-button">相同客群，再試一次</button><button class="button secondary" id="export-result">匯出本局結果</button></div>
+</dialog>
+
+<dialog id="scenario-dialog" class="scenario-dialog" aria-labelledby="scenario-dialog-title">
+  <button class="dialog-close" data-close="scenario-dialog" aria-label="關閉情境資料">×</button>
+  <p class="eyebrow">SCENARIO STUDIO</p><h2 id="scenario-dialog-title">讓小店遇見新的挑戰。</h2><p>每個情境由到客頻率、服務時間、成本與事件組成。可以下載目前情境，再匯入符合相同格式的 JSON 檔案。新情境會先通過格式與數值範圍檢查。</p>
+  <div id="scenario-parameters" class="parameter-grid"></div><div id="scenario-event-list" class="scenario-event-list"></div>
+  <div class="dialog-actions"><button class="button secondary" id="download-scenario">下載目前情境 JSON</button><label class="button primary file-label" for="scenario-file">匯入情境 JSON<input type="file" id="scenario-file" accept=".json,application/json"></label></div>
+  <p class="scenario-manual-note">情境可以先在 ChatGPT 中協作撰寫，再手動匯入。網站內沒有即時 AI 生成或付費 API 呼叫。</p>
+  <div id="import-feedback" role="status" class="import-feedback" hidden></div>
+</dialog>
+
+<dialog id="dismiss-dialog" class="dismiss-dialog" aria-labelledby="dismiss-title">
+  <button class="dialog-close" data-close="dismiss-dialog" aria-label="取消解僱">×</button>
+  <p class="eyebrow">A DECISION WITH A COST</p><h2 id="dismiss-title">結束這位夥伴的排班？</h2>
+  <p id="dismiss-description"></p><p id="dismiss-impact" class="dismiss-impact"></p>
+  <p class="dismiss-note">營業已暫停。已發生的工資與費用不退，該站在製工作保留；確認後可按「繼續營業」。</p>
+  <div class="dialog-actions"><button class="button secondary" data-close="dismiss-dialog">保留這位夥伴</button><button class="button primary" id="confirm-dismiss">確認解僱 · NT$ 30</button></div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

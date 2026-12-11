@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173f36">
+  <meta name="description" content="從瓶頸、人力與單杯貢獻，理解飲料店的模擬損益。以同批200組客群對照簡化容量與實際結果。">
+  <title>營運分析 · 開店前 48 小時</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="analysis.css">
+</head>
+<body class="analysis-page">
+<a class="skip-link" href="#analysis-settings">前往分析設定</a>
+<header class="site-header project-header">
+  <a href="index.html" class="brand" aria-label="開店前48小時首頁"><span class="brand-mark">48<span>H</span></span><span class="brand-name">開店前 48 小時<small>POP-UP SHOP LAB</small></span></a>
+  <nav aria-label="主要導覽"><a href="index.html">營運遊戲</a><a href="lab.html">策略實驗室</a><a href="analysis.html" class="active" aria-current="page">營運分析</a></nav>
+  <span class="edition">把分工，連回每一杯的收支</span>
+</header>
+<main class="analysis-main">
+  <section class="analysis-intro" aria-labelledby="analysis-title">
+    <div><p class="eyebrow">OPERATIONS / FINANCE / EVIDENCE</p><h1 id="analysis-title">忙碌，<br>不一定<span>賺錢。</span></h1><p class="analysis-lead">先看人力卡在哪裡，再算多做一杯的價值。<br>把理想容量、模擬結果與人事成本放在一起看。</p></div>
+    <aside class="analysis-note"><span>一間小店的三個問題</span><ol><li><b>01</b> 人手夠不夠？</li><li><b>02</b> 要賣幾杯才回本？</li><li><b>03</b> 多請一人划算嗎？</li></ol><p>同一套模擬，換一個金融視角。</p></aside>
+  </section>
+
+  <section id="analysis-settings" class="analysis-settings" aria-label="選擇分析條件">
+    <label for="analysis-scenario">營運情境<select id="analysis-scenario"></select></label>
+    <label for="analysis-allocation">四人配工 <small>點單 / 調飲 / 取餐</small><select id="analysis-allocation"></select></label>
+    <div class="analysis-source"><strong>同批客群，固定比較基礎</strong><p id="analysis-data-source"></p><a href="lab.html">到實驗室更換種子重算 ↗</a></div>
+  </section>
+  <p id="analysis-error" class="analysis-error" role="alert" hidden></p>
+  <div id="analysis-content">
+    <section class="analysis-overview" aria-label="本情境重點">
+      <article class="analysis-stat"><span>單杯貢獻</span><strong id="analysis-margin"></strong><small id="analysis-margin-note"></small></article>
+      <article class="analysis-stat"><span>簡式兩平門檻</span><strong id="analysis-break-even"></strong><small id="analysis-break-note"></small></article>
+      <article class="analysis-stat featured"><span>所選配工 · 模擬平均損益</span><strong id="analysis-mean-profit"></strong><small id="analysis-mean-note"></small></article>
+    </section>
+
+    <section class="analysis-panel" aria-labelledby="demand-title">
+      <div class="analysis-section-heading"><div><p class="eyebrow">01 / FIND THE BOTTLENECK</p><h2 id="demand-title">人力不只看總數，也看時段。</h2></div><span class="analysis-badge" id="analysis-config-badge"></span></div>
+      <p class="analysis-intro-text">人力當量表示在平均工作量下，接住當時來客所需的人數。使用率＝人力當量 ÷ 配置人數；超過 100% 時，該站供不應求。這是需求／容量比，不是實測忙碌時間比例。</p>
+      <div class="analysis-formula">到客率 λ ＝ 到客倍率 ÷ 基準到客間隔<br>所需人力 ＝ λ × 基準工作量 × 該站服務倍率</div>
+      <div id="analysis-weighted" class="analysis-weighted" aria-label="整局時間加權平均所需人力"></div>
+      <div class="analysis-table-wrap"><table class="demand-table"><caption class="sr-only">各事件時段所需人力、使用率與瓶頸</caption><thead><tr><th scope="col">時段與事件</th><th scope="col">點單</th><th scope="col">調飲</th><th scope="col">取餐</th><th scope="col">該時段判讀</th></tr></thead><tbody id="analysis-periods"></tbody></table></div>
+      <p class="analysis-footnote">人力當量可有小數，代表負荷量；實際配置仍為整數。同時發生的事件倍率相乘，時段不重複計算。某站 0 人時，正需求的使用率顯示 ∞，代表服務中斷。</p>
+    </section>
+
+    <section class="analysis-panel" aria-labelledby="capacity-title">
+      <div class="analysis-section-heading"><div><p class="eyebrow">02 / CHECK THE MODEL</p><h2 id="capacity-title">理想容量，和真的做完幾杯。</h2></div><span class="analysis-badge">基礎模式 · 200 組種子</span></div>
+      <p class="analysis-intro-text"><strong>理論值是簡化模型的上限，不是精確預測，也不是每局模擬的保證上限。</strong>下式以各時段的平均需求計算，假設不把積壓訂單帶到下一時段；實際引擎會保留排隊，工作量也有隨機差異。</p>
+      <div class="analysis-formula">各時段可服務比例 ＝ min（各站配置人數 ÷ 所需人力，1）<br>理想容量 ＝ Σ（該時段可服務比例 × 該時段理論到客數）</div>
+      <div id="analysis-capacity" class="capacity-grid"></div>
+      <p class="analysis-footnote">比例為「模擬平均完成杯數 ÷ 簡化理想容量」。容量為 0 時比例不適用；不能把差額全部解釋成人員效率低落。開店暖機、收店截斷、耐心流失與跨時段排隊都會造成差異。</p>
+    </section>
+
+    <section class="analysis-panel" aria-labelledby="break-even-title">
+      <div class="analysis-section-heading"><div><p class="eyebrow">03 / COUNT THE COST</p><h2 id="break-even-title">跨過門檻，還要看有沒有取走。</h2></div><span class="analysis-badge">固定費與四人工資</span></div>
+      <div id="analysis-cost-equation" class="cost-equation"></div>
+      <p class="analysis-intro-text">簡式門檻假設每杯做好後都賣出。引擎在調飲完成時扣材料費、取餐時才認列收入，因此還要扣掉「已調好、未完成取餐」的材料費。</p>
+      <div class="analysis-formula">實際損益 ＝ 完成取餐杯數 × 單杯貢獻<br>−（完成調飲杯數 − 完成取餐杯數）× 材料單價 − 人事費 − 固定費</div>
+      <div id="analysis-break-comparison" class="break-comparison"></div>
+    </section>
+
+    <section class="analysis-panel marginal-panel" aria-labelledby="marginal-title">
+      <div class="analysis-section-heading"><div><p class="eyebrow">04 / IS ONE MORE PERSON WORTH IT?</p><h2 id="marginal-title">增加的人手，有賺回成本嗎？</h2></div><span class="analysis-badge">進階模式 · 相對 P0</span></div>
+      <p class="analysis-intro-text">五種策略均以 [1,2,1] 開局，配對同一批 200 組客群。額外貢獻扣掉額外人事費，才是招工帶來的淨效果；P4 也計入解僱費。</p>
+      <div class="analysis-formula">邊際貢獻 ＝ Δ（收入 − 材料費）<br>邊際人事成本 ＝ Δ（工資 ＋ 招募費 ＋ 解僱費）<br>損益差 ＝ 邊際貢獻 − 邊際人事成本</div>
+      <div id="analysis-marginal-insight" class="analysis-insight" role="status"></div>
+      <div id="analysis-marginal" class="marginal-grid"></div>
+      <p class="analysis-footnote">結論只適用於這個情境、這批種子與五種固定策略。平均增加，不代表每一局都划算；勝出比例採同種子嚴格比較，平手不算勝。所有顯示值先以原精度計算，最後才四捨五入。</p>
+    </section>
+
+    <section class="analysis-limits" aria-labelledby="limits-title">
+      <p class="eyebrow">WHAT THIS MODEL CAN TELL US</p><h2 id="limits-title">解釋到這裡，就要留下界線。</h2>
+      <div class="limit-grid"><article><h3>容量圖看不到完整排隊過程</h3><p>使用平均到客率與平均工作量，不含耐心、排隊順序、跨時段積壓及收店前未完工。瞬時容量不同於整局實際完成量。</p></article><article><h3>相同理論值，可能不同結果</h3><p>午休情境的 [2,1,1] 與 [1,1,2] 在簡化模型下有相同容量；引擎仍會因點單及取餐的排隊動態，產生不同損益。</p></article><article><h3>使用率不是排隊時間預報</h3><p>超過 100% 提醒該時段需求高於容量；不直接推算等候秒數。到客與工作量採窄幅均勻抽樣，這裡沒有套用 Erlang C。</p></article><article><h3>這是學習模型，不是店家財測</h3><p>價格、材料、人事、耐心與事件都是虛構設定，尚未用真實店家資料校準。批次平均不是保證收益，也不代表所有可能策略的最佳解。</p></article></div>
+      <details class="analysis-provenance"><summary>查看資料來源與重現方式</summary><div id="analysis-provenance"></div><p>圖表、表格與演示策略皆讀取同一次由原引擎產生的參考資料。分析公式由情境參數現算；需要改種子或重新實驗，可到策略實驗室匯出完整結果。</p></details>
+    </section>
+  </div>
+  <noscript><p class="analysis-error">請啟用 JavaScript，以顯示由情境參數與模擬資料計算的分析。</p></noscript>
+</main>
+<footer class="analysis-footer"><a href="index.html">開店前 48 小時</a><span>設計與製作｜林泓基 · 讓每一個結論，都看得見依據。</span></footer>
+<script type="module" src="analysis-ui.mjs"></script>
+</body>
+</html>
